@@ -1,115 +1,115 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// pages/index.js
+import Head from 'next/head';
+import Link from 'next/link';
+import styles from '../styles/Home.module.css';
 
 export default function Home() {
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              pages/index.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className={styles.container}>
+      <Head>
+        <title>AI Chartered Accountant Assistant</title>
+        <meta name="description" content="Smart AI-powered assistant for financial management" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+      </Head>
+
+      <main className={styles.main}>
+        <div className={styles.gradientCircle}></div>
+        <div className={styles.gradientCircle2}></div>
+        
+        <header className={styles.header}>
+          <div className={styles.logo}>AI/CA</div>
+          <nav className={styles.nav}>
+            <Link href="/features" className={styles.navLink}>Features</Link>
+            <Link href="/pricing" className={styles.navLink}>Pricing</Link>
+            <Link href="/about" className={styles.navLink}>About</Link>
+          </nav>
+        </header>
+
+        <div className={styles.hero}>
+          <h1 className={styles.title}>
+            <span className={styles.titleAccent}>AI CA</span> Assistant
+          </h1>
+          <p className={styles.subtitle}>
+            The future of <span className={styles.highlight}>financial intelligence</span> is here
+          </p>
+          <p className={styles.description}>
+            Empowering finance professionals with automation, insights, and unparalleled efficiency through advanced AI.
+          </p>
+          
+          <div className={styles.buttons}>
+            <Link href="/login">
+              <button className={`${styles.button} ${styles.primary}`}>
+                <span>Login</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </Link>
+            <Link href="/register">
+              <button className={`${styles.button} ${styles.secondary}`}>Get Started</button>
+            </Link>
+          </div>
         </div>
+
+        <section className={styles.stats}>
+          <div className={styles.statItem}>
+            <div className={styles.statNumber}>99.9%</div>
+            <div className={styles.statLabel}>Accuracy</div>
+          </div>
+          <div className={styles.statItem}>
+            <div className={styles.statNumber}>24/7</div>
+            <div className={styles.statLabel}>Availability</div>
+          </div>
+          <div className={styles.statItem}>
+            <div className={styles.statNumber}>10x</div>
+            <div className={styles.statLabel}>Efficiency</div>
+          </div>
+        </section>
+
+        <section className={styles.objectives}>
+          <h2 className={styles.sectionTitle}>Our <span className={styles.titleAccent}>Objectives</span></h2>
+          <div className={styles.grid}>
+            <div className={styles.card}>
+              <div className={styles.cardIcon}>⌖</div>
+              <h3>Automated Compliance</h3>
+              <p>Seamless tax and GST filings with zero-error guarantee and audit trails</p>
+            </div>
+            <div className={styles.card}>
+              <div className={styles.cardIcon}>⇲</div>
+              <h3>Real-time Analytics</h3>
+              <p>AI-powered financial insights and predictive modeling</p>
+            </div>
+            <div className={styles.card}>
+              <div className={styles.cardIcon}>⍻</div>
+              <h3>Fraud Detection</h3>
+              <p>Advanced pattern recognition to identify compliance issues</p>
+            </div>
+            <div className={styles.card}>
+              <div className={styles.cardIcon}>⏢</div>
+              <h3>Client Management</h3>
+              <p>Automated scheduling, document sharing, and secure messaging</p>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.cta}>
+          <h2>Ready to Transform Your Practice?</h2>
+          <p>Join hundreds of finance professionals leveraging AI for superior results</p>
+          <button className={`${styles.button} ${styles.large}`}>Schedule Demo</button>
+        </section>
+
+        <footer className={styles.footer}>
+          <div className={styles.footerContent}>
+            <div className={styles.footerLogo}>AI/CA</div>
+            <div className={styles.footerLinks}>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+              <Link href="/contact">Contact</Link>
+            </div>
+            <div className={styles.copyright}>© {new Date().getFullYear()} AI CA Assistant. All rights reserved.</div>
+          </div>
+        </footer>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }

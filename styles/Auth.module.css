@@ -1,0 +1,31 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  color: white;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 300px;
+}
+
+.input {
+  padding: 10px;
+  border: 1px solid white;
+  background-color: black;
+  color: white;
+}
+
+.button {
+  background-color: black;
+  color: white;
+  padding: 10px;
+  border: 1px solid white;
+  cursor: pointer;
+}
